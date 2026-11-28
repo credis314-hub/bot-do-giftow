@@ -1,8 +1,4 @@
-# ANASKRZYNKA BOT 0.1 — test odczytu
-Minecraft 1.21.4, Fabric, Java 21. Projekt nie był kompilowany w środowisku autora.
-
-## GitHub
-Rozpakuj ZIP. Utwórz repozytorium i umieść w jego głównym katalogu wszystkie pliki, w tym ukryty katalog `.github`. Najpewniejsza metoda to GitHub Desktop lub git. W Actions wybierz Build Fabric mod, uruchom workflow, pobierz artefakt anaskrzynka-bot. Rozpakuj artefakt i umieść zwykły JAR (nie sources) w mods wraz z Fabric API dla 1.21.4.
-
-## Test
-Wejdź na serwer, ręcznie wpisz /gift i kliknij skrzynkę. Mod odczytuje opis prezentów w oknie Gift - Odbiór i wypisuje lokalnie ID, nadawcę, nazwę oraz ilość albo kwotę. Wyniki są też w logs/latest.log. Nie klika, nie odbiera, nie realizuje czeków, nie łączy się z Supabase. Nie przesyłaj publicznie logów zawierających prywatne dane. Obsługa formatowania kwot i tytułów wymaga sprawdzenia na serwerze. Shulkery są tylko raportowane, nie odbierane. Przed automatyzacją sprawdź regulamin serwera i kwestie prawne.
+# ANA v0.3 – integracja testowa
+Wgraj src, build.gradle, settings.gradle do istniejącego GitHuba. Actions zbuduje JAR. Nie wgrywaj pliku konfiguracji z sekretami.
+W Supabase SQL Editor uruchom integration.sql. Następnie osobno: select secret from ana_private.bot_secret;
+Po pierwszym uruchomieniu moda zamknij Minecraft i edytuj .minecraft/config/ana-sync.properties: url=https://IDENTYFIKATOR.supabase.co, key=publiczny klucz anon lub publishable, secret=wynik zapytania. Nie używaj service_role. Uruchom grę na fiege2024, F8, włącz odbiór i realizację. W Supabase Table Editor sprawdź ana_gift_inbox. Kolejka lokalna ponawia wysyłkę; identyczne ID nie tworzy drugiego rekordu. Stare logi v0.2 nie są importowane. Nie usuwaj logów. W razie STOP sprawdź ręcznie prezent i kolejkę. Testuj małe kwoty na osobnym projekcie. Ta wersja nie zmienia salda ani ekwipunku strony: wymagana jest weryfikacja nicków i zgodności zasad. Nie testowano kompilacji ani SQL na żywo. Przed automatyzacją uzyskaj zgodę serwera.
